@@ -34,7 +34,7 @@ const Page = () => {
             years.map((year, index) => (
               <button
                 key={index}
-                className="btn btn-outline size-40 rounded-xl text-4xl text-gray-800"
+                className="btn btn-outline size-40 rounded-xl text-4xl bg-white text-slate-800 border-slate-300 hover:bg-slate-100 hover:border-indigo-500 dark:bg-navy-850 dark:text-slate-100 dark:border-navy-700 dark:hover:bg-navy-800 dark:hover:border-indigo-400 shadow-sm transition-colors"
                 onClick={() => handleSelectYear(year.year)}
               >
                 {year.year}
@@ -43,10 +43,10 @@ const Page = () => {
           ) : (
             <div className="flex items-center justify-center w-full h-full">
               <button
-                className="btn btn-outline size-40 rounded-xl"
+                className="btn btn-outline size-40 rounded-xl bg-white text-slate-800 border-slate-300 hover:bg-slate-100 hover:border-indigo-500 dark:bg-navy-850 dark:text-slate-100 dark:border-navy-700 dark:hover:bg-navy-800 dark:hover:border-indigo-400 shadow-sm transition-colors"
                 onClick={() => document.getElementById("add_year").showModal()}
               >
-                <FaPlus className="size-28 text-gray-800" />
+                <FaPlus className="size-28 text-slate-800 dark:text-slate-100" />
               </button>
             </div>
           )}

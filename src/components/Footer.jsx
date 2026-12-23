@@ -5,7 +5,7 @@ const Footer = () => {
     <>
       {/* footer */}
       <div className="footer">
-        <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10 ">
+        <footer className="footer sm:footer-horizontal bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-navy-800 p-10">
           <aside>
             <img
               className="w-20 h-20"
@@ -19,17 +19,17 @@ const Footer = () => {
             </p>
           </aside>
           <nav>
-            <h6 className="footer-title">ช่องทางติดต่อ</h6>
-            <a className="link link-hover">โทรศัพท์ :</a>
-            <a className="link link-hover">โทรสาร :</a>
+            <h6 className="footer-title text-slate-900 dark:text-slate-100 opacity-90">ช่องทางติดต่อ</h6>
+            <a className="link link-hover hover:text-indigo-600 dark:hover:text-indigo-300">โทรศัพท์ :</a>
+            <a className="link link-hover hover:text-indigo-600 dark:hover:text-indigo-300">โทรสาร :</a>
           </nav>
           <nav>
-            <h6 className="footer-title">เกี่ยวกับ</h6>
-            <a className="link link-hover">ทะเบียนวัดผลโรงเรียนบางแพปฐมพิทยา</a>
-            <a className="link link-hover">
+            <h6 className="footer-title text-slate-900 dark:text-slate-100 opacity-90">เกี่ยวกับ</h6>
+            <a className="link link-hover hover:text-indigo-600 dark:hover:text-indigo-300">ทะเบียนวัดผลโรงเรียนบางแพปฐมพิทยา</a>
+            <a className="link link-hover hover:text-indigo-600 dark:hover:text-indigo-300">
               เว็บแอดมิน ว่าที่ร้อยตรี ภูวดล ปิ่นกูล
             </a>
-            <a className="link link-hover">Software Engineering</a>
+            <a className="link link-hover hover:text-indigo-600 dark:hover:text-indigo-300">Software Engineering</a>
           </nav>
         </footer>
       </div>

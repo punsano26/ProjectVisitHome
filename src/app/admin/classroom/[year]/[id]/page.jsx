@@ -26,8 +26,8 @@ const page = ({ params }) => {
   }, []);
 
   return (
-    <div className="p-2 h-screen section-container">
-      <h5 className="text-center font-bold">
+    <div className="p-2 min-h-screen pb-12 section-container">
+      <h5 className="text-center font-bold text-slate-900 dark:text-slate-100">
         มัธยมศึกษาปีที่
         <span className="">
           {" "}
@@ -38,12 +38,16 @@ const page = ({ params }) => {
       <div className="flex items-center justify-between m-2 mt-4 mb-4">
         {/* Dropdown ชิดซ้าย */}
         <div className="dropdown dropdown-bottom mr-4">
-          <div tabIndex={0} role="button" className="btn">
+          <div
+            tabIndex={0}
+            role="button"
+            className="btn bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-navy-700"
+          >
             ทั้งหมด
           </div>
           <ul
             tabIndex={0}
-            className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+            className="dropdown-content menu bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-100 rounded-box z-1 w-52 p-2 shadow-md dark:shadow-navy-950/60"
           >
             <li>
               <a>Item 1</a>
@@ -56,7 +60,7 @@ const page = ({ params }) => {
 
         {/* Search + Button ชิดขวา */}
         <div className="flex items-center gap-4">
-          <label className="input">
+          <label className="input bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
             <svg
               className="h-[1em] opacity-50"
               xmlns="http://www.w3.org/2000/svg"
@@ -73,19 +77,24 @@ const page = ({ params }) => {
                 <path d="m21 21-4.3-4.3"></path>
               </g>
             </svg>
-            <input type="search" required placeholder="กรอกชื่อนักเรียน" />
+            <input
+              type="search"
+              required
+              placeholder="กรอกชื่อนักเรียน"
+              className="placeholder:text-slate-400"
+            />
           </label>
         </div>
       </div>
       <div className="flex justify-end">
         <button
           onClick={() => document.getElementById("add_student").showModal()}
-          className="btn btn-success"
+          className="btn border-0 bg-emerald-500 text-white hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500"
         >
           เพิ่มนักเรียน
         </button>
       </div>
-      <div className="flex gap-4 justify-satart">
+      <div className="flex gap-4 justify-start my-3 text-slate-700 dark:text-slate-300">
         {" "}
         <h6>
           ครูที่ปรึกษา :<span>ณัฐวุฒ แฝงนาง</span>
@@ -95,10 +104,10 @@ const page = ({ params }) => {
         </h6>
       </div>
       {/* ตารางแสดงรายชื่อนักเรียนขอห้องนี้ */}
-      <div className="overflow-x-auto ">
+      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-850 shadow-sm">
         <table className="table">
           {/* head */}
-          <thead>
+          <thead className="bg-slate-100/80 dark:bg-navy-900/90 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-navy-700">
             <tr>
               <th>
                 <label>
@@ -117,7 +126,10 @@ const page = ({ params }) => {
             {classroom?.students?.length > 0 &&
               classroom.students.map((item, index) => {
                 return (
-                  <tr key={index}>
+                  <tr
+                    key={index}
+                    className="border-b border-slate-100 dark:border-navy-800 hover:bg-slate-50 dark:hover:bg-navy-800/70 text-slate-800 dark:text-slate-200 transition-colors"
+                  >
                     <th>
                       <label>
                         <input type="checkbox" className="checkbox" />

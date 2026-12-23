@@ -21,7 +21,7 @@ const PersonalInfo = ({
 
   return (
     <div className="flex justify-center w-full mx-auto">
-      <div className="bg-base-200 w-[50%] px-28 py-8 rounded-2xl">
+      <div className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 shadow-sm w-full max-w-3xl px-6 md:px-16 py-8 rounded-2xl text-slate-800 dark:text-slate-200">
         <div className="flex justify-center my-2">
           <StudentPicAdd
             id={"stdPic"}
@@ -32,11 +32,11 @@ const PersonalInfo = ({
         </div>
         {/* Student Name */}
         <fieldset className="fieldset">
-          <legend className="fieldset-legend">
-            ชื่อ - นามสกุล <span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            ชื่อ - นามสกุล <span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <input
-            className="input validator w-full"
+            className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full"
             value={formik.values.stdName}
             onChange={formik.handleChange}
             name="stdName"
@@ -49,11 +49,11 @@ const PersonalInfo = ({
         </fieldset>
         {/* Class */}
         <fieldset className="fieldset">
-          <legend className="fieldset-legend">
-            ชั้นเรียน <span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            ชั้นเรียน <span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <select
-            className="select validator"
+            className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100"
             value={formik.values.classroom}
             onChange={formik.handleChange}
             name="classroom"
@@ -67,11 +67,11 @@ const PersonalInfo = ({
         {/* Number and Phone */}
         <div className="flex w-full space-x-10">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              เลขที่ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              เลขที่ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.stdNumber}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -83,11 +83,11 @@ const PersonalInfo = ({
             <div className="validator-hint">กรุณากรอกเลขที่</div>
           </fieldset>
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend">
-              เบอร์โทรศัพท์ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              เบอร์โทรศัพท์ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.stdPhone}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -103,11 +103,11 @@ const PersonalInfo = ({
         </div>
         {/* Dad Name */}
         <fieldset className="fieldset">
-          <legend className="fieldset-legend">
-            ชื่อ - นามสกุล บิดา <span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            ชื่อ - นามสกุล บิดา <span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <input
-            className="input validator w-full"
+            className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full"
             value={formik.values.dadName}
             onChange={formik.handleChange}
             name="dadName"
@@ -121,11 +121,11 @@ const PersonalInfo = ({
         {/* Job and Phone */}
         <div className="flex w-full space-x-10">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              อาชีพ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              อาชีพ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.dadCareer}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -137,11 +137,11 @@ const PersonalInfo = ({
             <div className="validator-hint">กรุณากรอกอาชีพของบิดา</div>
           </fieldset>
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend">
-              เบอร์โทรศัพท์ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              เบอร์โทรศัพท์ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.dadPhone}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -155,11 +155,11 @@ const PersonalInfo = ({
         </div>
         {/* Mom Name */}
         <fieldset className="fieldset">
-          <legend className="fieldset-legend">
-            ชื่อ - นามสกุล มารดา <span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            ชื่อ - นามสกุล มารดา <span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <input
-            className="input validator w-full"
+            className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full"
             value={formik.values.momName}
             onChange={formik.handleChange}
             name="momName"
@@ -173,11 +173,11 @@ const PersonalInfo = ({
         {/* Job and Phone */}
         <div className="flex w-full space-x-10">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              อาชีพ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              อาชีพ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.momCareer}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -189,11 +189,11 @@ const PersonalInfo = ({
             <div className="validator-hint">กรุณากรอกอาชีพของมารดา</div>
           </fieldset>
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend">
-              เบอร์โทรศัพท์ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              เบอร์โทรศัพท์ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.momPhone}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -207,8 +207,8 @@ const PersonalInfo = ({
         </div>
         {/* Dad - Mom status */}
         <fieldset className="fieldset mb-8">
-          <legend className="fieldset-legend">
-            สถานะของบิดา - มารดา <span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            สถานะของบิดา - มารดา <span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <div className="flex space-x-8 w-full">
             <div className="flex space-x-1.5 items-center">
@@ -270,7 +270,7 @@ const PersonalInfo = ({
         </fieldset>
         {/* Parent section */}
         <fieldset className="fieldset mb-8">
-          <legend className="fieldset-legend">
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
             ผู้ปกครองของนักเรียน ( กรณีที่ผู้ปกครองไม่ใช่บิดา หรือ มารดา )
           </legend>
           <div className="flex items-center space-x-2">
@@ -283,12 +283,12 @@ const PersonalInfo = ({
           </div>
         </fieldset>
         <fieldset className="fieldset mb-8">
-          <legend className="fieldset-legend">
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
             ความสัมพันธ์ของผู้ปกครองกับนักเรียน
           </legend>
           <select
             name="parentRelation"
-            className="select"
+            className="select bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100"
             value={formik.values.parentRelation}
             onChange={formik.handleChange}
           >
@@ -305,11 +305,11 @@ const PersonalInfo = ({
           </select>
         </fieldset>
         <fieldset className="fieldset">
-          <legend className="fieldset-legend">
-            ชื่อ - นามสกุล ผู้ปกครอง<span className="text-red-600">*</span>
+          <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+            ชื่อ - นามสกุล ผู้ปกครอง<span className="text-red-600 dark:text-rose-400">*</span>
           </legend>
           <input
-            className="input validator w-full"
+            className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full"
             value={formik.values.parentName}
             onChange={formik.handleChange}
             name="parentName"
@@ -323,11 +323,11 @@ const PersonalInfo = ({
         </fieldset>
         <div className="flex w-full space-x-10">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              อาชีพ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              อาชีพ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.parentCareer}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -339,11 +339,11 @@ const PersonalInfo = ({
             <div className="validator-hint">กรุณากรอกอาชีพของผู้ปกครอง</div>
           </fieldset>
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend">
-              เบอร์โทรศัพท์ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              เบอร์โทรศัพท์ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.parentPhone}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -360,11 +360,11 @@ const PersonalInfo = ({
         {/* lat lng */}
         <div className="flex w-full space-x-10">
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              ละติจูด <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              ละติจูด <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.lat}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -376,11 +376,11 @@ const PersonalInfo = ({
             <div className="validator-hint">กรุณากรอกละติจูด</div>
           </fieldset>
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend">
-              ลองจิจูด <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              ลองจิจูด <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               value={formik.values.lng}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}

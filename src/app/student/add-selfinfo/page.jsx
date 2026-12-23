@@ -35,8 +35,10 @@ const AddSelfInfo = () => {
   console.log(formik);
 
   return (
-    <div className="py-12 w-full mx-auto">
-      <h3 className="h5 text-center">ข้อมูลการเยี่ยมบ้านของ นาย ... ....</h3>
+    <div className="py-12 w-full mx-auto px-4">
+      <h3 className="h5 text-center text-slate-900 dark:text-slate-100">
+        ข้อมูลการเยี่ยมบ้านของ นาย ... ....
+      </h3>
 
       {/* Stepper section */}
       <Stepper step={1} />

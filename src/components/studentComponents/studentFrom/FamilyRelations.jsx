@@ -5,17 +5,17 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
   const router = useRouter();
   return (
     <div>
-      <div className="card w-80 md:w-full bg-base-100 card-md shadow-sm md:px-20 md:py-10">
+      <div className="card w-80 md:w-full bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-200 card-md shadow-sm md:px-20 md:py-10">
         <div className="card-body flex flex-col">
-          <h2 className="card-title text-center">ข้อมูลความสำพันธ์ในครอบครัว</h2>
+          <h2 className="card-title text-center text-slate-900 dark:text-slate-100">ข้อมูลความสำพันธ์ในครอบครัว</h2>
           {/* สมาชิกในครอบครัว */}
           <fieldset className="fieldset w-full">
-            <legend className="fieldset-legend ">
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200 ">
               จำนวนสมาชิกในครัวเรือน ( รวมตัวนักเรียน ){" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator w-30"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-30"
               type="number"
               required
               placeholder="กรอกจำนวนสมาชิกในครัวเรือน"
@@ -26,12 +26,12 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* เวลาที่อยู๋กับผู้ปกครอง */}
           <fieldset className="fieldset flex-1">
-            <legend className="fieldset-legend text-sm">
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200 text-sm">
               สมาชิกในครอบครัวมีเวลาอยู่ร่วมกันกี่ชั่วโมงต่อวัน
-              <span className="text-red-600">*</span>
+              <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator w-30"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-30"
               type="number"
               required
               placeholder="กรอกชั่วโมง"
@@ -42,14 +42,14 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           <p className="text-sm">
             ความสัมพันธ์ระหว่างนักเรียนกับสมาชิกในครอบครัว{" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           {/* ความสนิทสมกับพ่อ */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              บิดา <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              บิดา <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -62,10 +62,10 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* ความสนิทสมกับแม่ */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              มารดา <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              มารดา <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -78,10 +78,10 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* ความสนิทสมกับพี่ชาย/น้องชาย */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              พี่ชาย/น้องชาย <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              พี่ชาย/น้องชาย <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -94,10 +94,10 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* ความสนิทสมกับพี่สาว/น้องสาว */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              พี่สาว/น้องสาว <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              พี่สาว/น้องสาว <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -110,10 +110,10 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* ความสนิทสมกับปู่/ย่า/ตา/ยาย */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              ปู่/ย่า/ตา/ยาย <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              ปู่/ย่า/ตา/ยาย <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -126,10 +126,10 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
           {/* ความสนิทสมกับญาติ */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              ญาติ <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              ญาติ <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="กรุณาเลือก" className="select validator">
+            <select defaultValue="กรุณาเลือก" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>สนิทสนม</option>
               <option>เฉย</option>
@@ -143,15 +143,15 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           {/* อื่นๆและมีหรือไม่มี */}
           <div className="">
             <fieldset className="fieldset">
-              <legend className="fieldset-legend">อื่นๆ</legend>
+              <legend className="fieldset-legend text-slate-800 dark:text-slate-200">อื่นๆ</legend>
               <input
-                className="input validator"
+                className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                 type="text"
                 placeholder="กรอกญาติอื่นๆ"
               />
             </fieldset>
             <fieldset className="fieldset">
-              <select defaultValue="ไม่มี" className="select validator">
+              <select defaultValue="ไม่มี" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
                 <option disabled={true}>กรุณาเลือก</option>
                 <option>มี</option>
                 <option>ไม่มี</option>
@@ -163,7 +163,7 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </div>
           <p className="text-sm">
             กรณีที่ผู้ปกครองไม่อยู่บ้าน ฝากเด็กนักเรียนอยู่บ้านกับใคร{" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           {/* กรณีที่ผู้ปกครองไม่อยู่บ้าน ฝากเด็กนักเรียนอยู่บ้านกับใคร */}
           <div>
@@ -190,7 +190,7 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
                   <span>
                     อื่นๆ ระบุ
                     <input
-                      className="input validator w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
+                      className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
                       type="text"
                       placeholder="บุคคลอื่นๆ"
                     />
@@ -201,11 +201,11 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </div>
 
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
-              รายได้รวมของครัวเรือน <span className="text-red-600">*</span>
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+              รายได้รวมของครัวเรือน <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               type="number"
               required
               placeholder="กรอกรายได้รวมของครัวเรือน"
@@ -214,12 +214,12 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </fieldset>
 
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
               นักเรียนได้เงินมาโรงเรียนวันละกี่บาท{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <input
-              className="input validator"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
               type="number"
               required
               placeholder="กรอกเงินค่าขนม"
@@ -229,11 +229,11 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
 
           {/* นักเรียนได้รับค่าใช้จ่ายจาก */}
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
               นักเรียนได้รับค่าใช้จ่ายจาก{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
-            <select defaultValue="บิดา" className="select validator">
+            <select defaultValue="บิดา" className="select validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
               <option disabled={true}>กรุณาเลือก</option>
               <option>บิดา</option>
               <option>มารดา</option>
@@ -253,12 +253,12 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           <div className="flex flex-wrap md:flex-row gap-4">
             {/* อาชีพที่ทำรายได้พิเศษ */}
             <fieldset className="fieldset flex-1 min-w-[250px]">
-              <legend className="fieldset-legend">
+              <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
                 นักเรียนทำงานรายได้พิเศษ อาชีพ{" "}
-                <span className="text-red-600">*</span>
+                <span className="text-red-600 dark:text-rose-400">*</span>
               </legend>
               <input
-                className="input validator w-full"
+                className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full"
                 type="text"
                 required
                 placeholder="กรอกอาชีพที่ทำ"
@@ -268,23 +268,23 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
 
             {/* รายได้ */}
             <fieldset className="fieldset flex-1 min-w-[250px]">
-              <legend className="fieldset-legend">
-                รายได้วันละ <span className="text-red-600">*</span>
+              <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
+                รายได้วันละ <span className="text-red-600 dark:text-rose-400">*</span>
               </legend>
               <div className="flex items-center gap-2">
                 <input
-                  className="input validator"
+                  className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                   type="number"
                   placeholder="ระบุรายได้"
                 />
-                <span className="text-gray-600">บาท</span>
+                <span className="text-slate-600 dark:text-slate-300">บาท</span>
               </div>
               <div className="validator-hint">กรุณากรอกรายได้ของนักเรียน</div>
             </fieldset>
           </div>
           <p className="text-sm">
             สิ่งที่ผู้ปกครองต้องการให้โรงเรียนช่วยเหลือนักเรียน *{" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           <div>
             <fieldset className="fieldset mb-8">
@@ -310,7 +310,7 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
                   <span>
                     อื่นๆ ระบุ
                     <input
-                      className="input validator w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
+                      className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
                       type="text"
                       placeholder="บุคคลอื่นๆ"
                     />
@@ -321,7 +321,7 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </div>
           <p className="text-sm">
             ความช่วยเหลือที่ครอบครัวเคยได้รับจากหน่วยงานหรือต้องการได้รับการช่วยเหลือ{" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           <div>
             <fieldset className="fieldset mb-8">
@@ -342,7 +342,7 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
                   <span>
                     อื่นๆ ระบุ
                     <input
-                      className="input validator w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
+                      className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-24 sm:w-32 md:w-40 lg:w-52 ml-2"
                       type="text"
                       placeholder="บุคคลอื่นๆ"
                     />
@@ -353,12 +353,12 @@ const FamilyRelations = ({ setFamilyRelation, familyRelation }) => {
           </div>
 
           <fieldset className="fieldset">
-            <legend className="fieldset-legend">
+            <legend className="fieldset-legend text-slate-800 dark:text-slate-200">
               ความห่วงใยของผู้ปกครองที่มีต่อนักเรียน{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600 dark:text-rose-400">*</span>
             </legend>
             <textarea
-              className="input validator w-full h-40"
+              className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-full h-40"
               type="text"
               required
               placeholder="กรอกอาชีพของบิดา"

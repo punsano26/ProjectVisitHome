@@ -61,7 +61,7 @@ const Navbar = () => {
             <li tabIndex={0}>
               <details>
                 <summary>ประเมิน SDQ</summary>
-                <ul>
+                <ul className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-100 shadow-md dark:shadow-navy-950/60 rounded-box">
                   <li>
                     <a href="/student">ผู้ปกครอง</a>
                   </li>
@@ -80,14 +80,14 @@ const Navbar = () => {
 
   return (
     <div>
-      <div className="navbar bg-base-100 shadow-sm">
+      <div className="navbar bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200 dark:border-navy-800 text-slate-900 dark:text-slate-100 shadow-sm dark:shadow-navy-950/40">
         <div className="navbar-start">
           {user && (
             <div className="dropdown">
               <div
                 tabIndex={0}
                 role="button"
-                className="btn btn-ghost lg:hidden"
+                className="btn btn-ghost lg:hidden hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-900 dark:text-slate-100"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -106,13 +106,13 @@ const Navbar = () => {
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                className="menu menu-sm dropdown-content bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-100 rounded-box z-1 mt-3 w-52 p-2 shadow-md dark:shadow-navy-950/60"
               >
                 {userRole && getNavLinks(userRole)}
               </ul>
             </div>
           )}
-          <a className="btn btn-ghost text-sm">
+          <a className="btn btn-ghost text-sm text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-navy-800">
             <img src="../logoschool.png" alt="logoschool" className="w-8 h-8" />
             <h3 className="hidden md:block md:text-sm">
               ระบบบันทึกการเยี่ยมบ้านโรงเรียนบางแพปฐมพิทยา
@@ -131,7 +131,7 @@ const Navbar = () => {
         <div className="navbar-end gap-2">
           {user ? (
             <>
-              <span className="hidden sm:inline text-sm font-medium truncate max-w-44">
+              <span className="hidden sm:inline text-sm font-medium truncate max-w-44 text-slate-700 dark:text-slate-200">
                 {user.name || user.email}
               </span>
               <button
@@ -161,7 +161,7 @@ const Navbar = () => {
       </div>
 
       {authError && (
-        <div role="alert" className="alert alert-error rounded-none justify-between">
+        <div role="alert" className="alert alert-error rounded-none justify-between dark:bg-rose-950/90 dark:text-rose-100 dark:border-b dark:border-rose-800">
           <span>{authError}</span>
           <button
             type="button"
