@@ -1,4 +1,4 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps, getApp } from "firebase/app";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_APIKEY,
@@ -9,7 +9,6 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_APPID,
 };
 
-const app = initializeApp(firebaseConfig);
-console.log(app);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 export default app;

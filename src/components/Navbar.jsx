@@ -3,13 +3,28 @@ import { useContext } from "react";
 import { AuthContext } from "contexts/auth.context";
 
 const Navbar = () => {
-  const { GoogleLogin, user, logout } = useContext(AuthContext);
-  console.log(user);
+  const {
+    GoogleLogin,
+    user,
+    logout,
+    isLoading,
+    isLoggingIn,
+    authError,
+    clearAuthError,
+  } = useContext(AuthContext);
 
-  // Define the nav links based on the role
+  const userRole =
+    typeof user?.role === "string"
+      ? user.role.toLowerCase()
+      : Array.isArray(user?.role)
+        ? user.role[0]?.toLowerCase()
+        : null;
+
+  const isBusy = isLoading || isLoggingIn;
+
   const getNavLinks = (role) => {
     switch (role) {
-      case "Admin":
+      case "admin":
         return (
           <>
             <li>
@@ -20,7 +35,7 @@ const Navbar = () => {
             </li>
           </>
         );
-      case "Teacher":
+      case "teacher":
         return (
           <>
             <li>
@@ -34,7 +49,7 @@ const Navbar = () => {
             </li>
           </>
         );
-      case "Student":
+      case "student":
         return (
           <>
             <li>
@@ -93,7 +108,7 @@ const Navbar = () => {
                 tabIndex={0}
                 className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
               >
-                {user?.user?.role && getNavLinks(user.user.role[0])}
+                {userRole && getNavLinks(userRole)}
               </ul>
             </div>
           )}
@@ -108,23 +123,56 @@ const Navbar = () => {
         {user && (
           <div className="navbar-center hidden lg:flex">
             <div className="menu menu-horizontal px-1">
-              {user?.user?.role && getNavLinks(user.user.role[0])}
+              {userRole && getNavLinks(userRole)}
             </div>
           </div>
         )}
 
-        <div className="navbar-end">
+        <div className="navbar-end gap-2">
           {user ? (
-            <button onClick={logout} className="btn btn-danger">
-              ลงชื่อออกจากระบบ
-            </button>
+            <>
+              <span className="hidden sm:inline text-sm font-medium truncate max-w-44">
+                {user.name || user.email}
+              </span>
+              <button
+                onClick={logout}
+                disabled={isBusy}
+                className="btn btn-danger"
+              >
+                {isLoggingIn ? (
+                  <span className="loading loading-spinner loading-xs" />
+                ) : null}
+                ลงชื่อออกจากระบบ
+              </button>
+            </>
           ) : (
-            <button onClick={GoogleLogin} className="btn btn-login">
+            <button
+              onClick={GoogleLogin}
+              disabled={isBusy}
+              className="btn btn-login"
+            >
+              {isBusy ? (
+                <span className="loading loading-spinner loading-xs" />
+              ) : null}
               เข้าสู่ระบบ
             </button>
           )}
         </div>
       </div>
+
+      {authError && (
+        <div role="alert" className="alert alert-error rounded-none justify-between">
+          <span>{authError}</span>
+          <button
+            type="button"
+            onClick={clearAuthError}
+            className="btn btn-sm btn-ghost"
+            aria-label="ปิดข้อความแจ้งเตือน"
+          >
+            ปิด
+          </button>
+        </div>
+      )}
     </div>
   );
 };

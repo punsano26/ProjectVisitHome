@@ -1,69 +1,192 @@
 "use client";
 
-import { useState, useEffect, createContext } from "react";
-import UserService from "services/user.service";
+import { useState, useEffect, useCallback, createContext } from "react";
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
-  onAuthStateChanged,
 } from "firebase/auth";
 import app from "configs/firebase.config";
+import AuthService from "services/provider/auth.service";
+import {
+  getAccessToken,
+  setAccessToken,
+  clearAccessToken,
+} from "utils/Auth";
+import {
+  setOnRefreshSuccess,
+  setOnAuthFailure,
+} from "services/Interceptors";
 
 export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [authError, setAuthError] = useState(null);
 
-  const auth = getAuth(app);
+  const clearAuthError = useCallback(() => {
+    setAuthError(null);
+  }, []);
 
-  const logout = () => {
-    return signOut(auth);
-  };
-
-  const GoogleLogin = () => {
-    const provider = new GoogleAuthProvider();
-    // provider.setCustomParameters({ hd: "bangpaeschool.ac.th" });
-    return signInWithPopup(auth, provider);
-    // .then((result) => {
-    //   const email = result.user.email;
-    //   if (!email.endsWith("@bangpaeschool.ac.th")) {
-    //     auth.signOut();
-    //     throw new Error("กรุณาใช้บัญชี @bangpaeschool.ac.th ในการเข้าสู่ระบบ");
-    //   }
-    //   return result;
-    // });
-  };
+  const refreshProfile = useCallback(async () => {
+    const meRes = await AuthService.getMe();
+    const profile = meRes?.data ?? null;
+    setUser(profile);
+    return profile;
+  }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
-      if (currentUser) {
-        setUser(currentUser);
-        setIsLoggingIn(true);
-        const { email } = currentUser;
-        console.log("email", email);
+    let isMounted = true;
 
-        await UserService.login({ email: "bp999@bangpaeschool.ac.th" }).then(
-          (res) => {
-            const { user } = res.data;
-            // user.role = ["Student"];
-            setUser((userInfo) => ({ ...userInfo, user }));
+    setOnRefreshSuccess((data) => {
+      if (isMounted && data?.user) {
+        setUser(data.user);
+      }
+    });
+
+    setOnAuthFailure(() => {
+      if (isMounted) {
+        setUser(null);
+      }
+    });
+
+    const restoreSession = async () => {
+      try {
+        const refreshRes = await AuthService.refreshToken();
+        const accessToken = refreshRes?.data?.access_token;
+        if (!accessToken) {
+          if (isMounted) {
+            setUser(null);
           }
+          return;
+        }
+        setAccessToken(accessToken);
+        try {
+          const meRes = await AuthService.getMe();
+          if (isMounted) {
+            setUser(meRes?.data ?? refreshRes?.data?.user ?? null);
+          }
+        } catch {
+          if (isMounted) {
+            setUser(refreshRes?.data?.user ?? null);
+          }
+        }
+      } catch {
+        clearAccessToken();
+        if (isMounted) {
+          setUser(null);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    restoreSession();
+
+    return () => {
+      isMounted = false;
+      setOnRefreshSuccess(null);
+      setOnAuthFailure(null);
+    };
+  }, []);
+
+  const GoogleLogin = useCallback(async () => {
+    if (!process.env.NEXT_PUBLIC_APIKEY) {
+      setAuthError(
+        "ยังไม่ได้ตั้งค่า Firebase Web Config (NEXT_PUBLIC_APIKEY) กรุณาตรวจสอบไฟล์ .env"
+      );
+      return;
+    }
+
+    setAuthError(null);
+    setIsLoggingIn(true);
+
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.addScope("email");
+    provider.addScope("profile");
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const idToken = await result.user.getIdToken();
+      const authRes = await AuthService.googleLogin(idToken);
+      const accessToken = authRes?.data?.access_token;
+      if (!accessToken) {
+        throw new Error("ไม่ได้รับ Access Token จากเซิร์ฟเวอร์");
+      }
+
+      setAccessToken(accessToken);
+
+      try {
+        const meRes = await AuthService.getMe();
+        setUser(meRes?.data ?? authRes?.data?.user ?? null);
+      } catch {
+        setUser(authRes?.data?.user ?? null);
+      }
+    } catch (error) {
+      await signOut(auth).catch(() => {});
+      clearAccessToken();
+      setUser(null);
+
+      if (
+        error?.code !== "auth/popup-closed-by-user" &&
+        error?.code !== "auth/cancelled-popup-request"
+      ) {
+        setAuthError(
+          error?.message ||
+            "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
         );
       }
-      setIsLoggingIn(true);
-    });
-    return unsubscribe;
-  }, [auth]);
+    } finally {
+      setIsLoggingIn(false);
+    }
+  }, []);
+
+  const register = useCallback(async ({ email, password, name }) => {
+    setAuthError(null);
+    try {
+      return await AuthService.register({ email, password, name });
+    } catch (error) {
+      setAuthError(
+        error?.message || "สมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+      );
+      throw error;
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    setIsLoggingIn(true);
+    try {
+      if (getAccessToken()) {
+        await AuthService.logout();
+      }
+    } catch {
+    } finally {
+      clearAccessToken();
+      setUser(null);
+      setAuthError(null);
+      const auth = getAuth(app);
+      await signOut(auth).catch(() => {});
+      setIsLoggingIn(false);
+    }
+  }, []);
 
   const authInfo = {
     user,
+    isLoading,
     isLoggingIn,
-    logout,
+    authError,
+    clearAuthError,
     GoogleLogin,
+    register,
+    logout,
+    refreshProfile,
   };
 
   return (
