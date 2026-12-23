@@ -17,15 +17,15 @@ const page = () => {
     fetchData();
   }, []);
   return (
-    <div className="p-2">
-      <h5 className="text-center font-bold">
+    <div className="section-container p-2 pb-12">
+      <h5 className="text-center font-bold text-slate-900 dark:text-slate-100">
         รายชื่อนักเรียน ม.<span>4/1</span>
       </h5>
       {/* ฟีเจอร์เสริม */}
       <div className="flex items-center justify-between m-2 mt-4 mb-4">
         {/* Dropdown ชิดซ้าย */}
         <div className="dropdown dropdown-bottom mr-4">
-          <select className="input w-36 md:w-72 border rounded-md p-2">
+          <select className="select w-36 md:w-72 bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 rounded-md">
             <option value="">เรียงตามเลขที่</option>
             <option value="mr">ก-ฮ</option>
           </select>
@@ -33,7 +33,7 @@ const page = () => {
 
         {/* Search + Button ชิดขวา */}
         <div className="flex items-center gap-4">
-          <label className="input">
+          <label className="input bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100">
             <svg
               className="h-[1em] opacity-50"
               xmlns="http://www.w3.org/2000/svg"
@@ -50,19 +50,26 @@ const page = () => {
                 <path d="m21 21-4.3-4.3"></path>
               </g>
             </svg>
-            <input type="search" required placeholder="ค้นหารายชื่อนักเรียน" />
+            <input
+              type="search"
+              required
+              placeholder="ค้นหารายชื่อนักเรียน"
+              className="placeholder:text-slate-400"
+            />
           </label>
         </div>
       </div>
-      <div className="items-center flex justify-center mb-4 md:justify-start md:ml-4 ">
-        <button className="btn btn-success">พิมพ์รายชื่อนักเรียน</button>
+      <div className="items-center flex justify-center mb-4 md:justify-start md:ml-4">
+        <button className="btn border-0 bg-emerald-500 text-white hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500">
+          พิมพ์รายชื่อนักเรียน
+        </button>
       </div>
 
       {/* ตารางแสดงรายชื่อนักเรียนขอห้องนี้ */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-850 shadow-sm">
         <table className="table">
           {/* head */}
-          <thead>
+          <thead className="bg-slate-100/80 dark:bg-navy-900/90 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-navy-700">
             <tr>
               <th>
                 <label>
@@ -82,7 +89,7 @@ const page = () => {
             {students.map((student, index) => (
               <tr
                 key={index}
-                className="hover:bg-amber-100 cursor-pointer"
+                className="border-b border-slate-100 dark:border-navy-800 hover:bg-amber-50 dark:hover:bg-navy-800/80 text-slate-800 dark:text-slate-200 cursor-pointer transition-colors"
                 onClick={() =>
                   document.getElementById(student.firstname, student.lastname).showModal()
                 }
