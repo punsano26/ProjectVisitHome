@@ -10,14 +10,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <AuthProvider>
-        <body>
+    <html lang="th">
+      <body>
+        <AuthProvider>
           <Navbar />
           <div className="min-h-screen">{children}</div>
           <Footer />
-        </body>
-      </AuthProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }
