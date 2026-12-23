@@ -21,6 +21,10 @@
 - `src/contexts/auth.context.jsx` — Auth state (`user`, `isLoading`, `isLoggingIn`, `authError`, `clearAuthError`, `GoogleLogin`, `register`, `logout`, `refreshProfile`).
   - Session source of truth is the backend (`HttpOnly` `refresh_token` cookie + in-memory `access_token`), not Firebase `onAuthStateChanged`.
   - On mount: restore session via `AuthService.refreshToken()` -> `AuthService.getMe()`.
+- `src/assets/css/fonts.css` — Font imports (`Noto Sans Thai`); must remain the first `@import` in `src/app/globals.css`.
+- `src/assets/css/main.css` — Tailwind CSS v4 `@theme` Deep Navy tokens (`navy-950`–`navy-600`), synchronized DaisyUI v5 custom themes (`visithome-light` default, `visithome-dark` with `prefersdark: true`, built-in themes disabled via `themes: false`), and dark-aware shared classes (`.btn-scc`, `.btn-warn`, `.btn-danger`, `.btn-prev-next`, `.btn-login`).
+- `src/app/globals.css` — Entry stylesheet with strict `@import` order (`fonts.css` -> `tailwindcss` -> `main.css`); never place `@plugin` before `@import`.
+- `src/themes/VisitHomeRework.theme.js` — Central palette registry (`VISIT_HOME_THEME`) and static Tailwind class presets (`THEME_CLASSES`).
 
 ## Backend API & UI Guardrails
 
@@ -30,3 +34,5 @@
 - User-facing validation and error messages must be in Thai.
 - Never commit `.env` or Firebase secrets; update `ProjectVisitHome/.env.example` whenever adding new `NEXT_PUBLIC_*` environment variables.
 - Keep `http://localhost:3001` listed in `backend/.env` (`CORS_ALLOWED_ORIGINS`) so credentialed requests (`withCredentials: true`) and `HttpOnly` cookies work in local dev.
+- **System Dark/Light Theme (Deep Navy):** Style all new pages, cards, tables, forms, and modals using Tailwind `dark:` utilities paired with the Deep Navy scale (`dark:bg-navy-950` canvas, `dark:bg-navy-900` chrome/table head, `dark:bg-navy-850` cards/modals, `dark:bg-navy-800` inputs/hover rows, `dark:border-navy-700` borders, `dark:text-slate-100`/`300`/`400` text). Never use pitch black (`#000`), flat gray dark surfaces (`gray-*`/`neutral-*`), or re-enable DaisyUI's default gray `dark` theme.
+- **No Unpaired Light Colors:** Never add hardcoded light-only classes (`bg-white`, `bg-gray-*`, `bg-amber-100`, `text-gray-*`, `border-gray-*`, `bg-neutral_content`, `bg-red-400`, `bg-green-400`, `text-red-600`) without an explicit `dark:` counterpart (e.g., required `*` uses `text-red-600 dark:text-rose-400`).
