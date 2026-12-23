@@ -1,0 +1,186 @@
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "visithome-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #f1f5f9;
+  --color-base-content: #0f172a;
+  --color-primary: #4338ca;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0ea5e9;
+  --color-secondary-content: #ffffff;
+  --color-accent: #10b981;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1e293b;
+  --color-neutral-content: #f8fafc;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #10b981;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #0f172a;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "visithome-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #101d3d;
+  --color-base-200: #0b1530;
+  --color-base-300: #16264d;
+  --color-base-content: #f1f5f9;
+  --color-primary: #6366f1;
+  --color-primary-content: #ffffff;
+  --color-secondary: #38bdf8;
+  --color-secondary-content: #070d1f;
+  --color-accent: #34d399;
+  --color-accent-content: #070d1f;
+  --color-neutral: #1f3466;
+  --color-neutral-content: #f1f5f9;
+  --color-info: #38bdf8;
+  --color-info-content: #070d1f;
+  --color-success: #10b981;
+  --color-success-content: #ffffff;
+  --color-warning: #fbbf24;
+  --color-warning-content: #070d1f;
+  --color-error: #f43f5e;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  /* Deep Navy Dark Mode Scale */
+  --color-navy-950: #070d1f;
+  --color-navy-900: #0b1530;
+  --color-navy-850: #101d3d;
+  --color-navy-800: #16264d;
+  --color-navy-700: #1f3466;
+  --color-navy-600: #2b4685;
+
+  /* Existing Legacy Tokens (preserved for backward compatibility) */
+  --color-green_light: #a5dc86;
+  --color-neutral_content: #f9fafb;
+  --color-neutral_content_hover: #f3f4f6;
+  --color-back: #000000;
+  --color-white: #ffffff;
+  --color-emerald_hover: #6ee7b7;
+  --color-emerald: #34d399;
+  --color-red: #f87171;
+  --color-red_hover: #fca5a5;
+  --color-yellow: #fcbf49;
+  --color-yellow_hover: #fde047;
+  --color-darkbule: #4338ca;
+  --color-darkbule_hover: #4f46e5;
+
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 1rem;
+  /* ขนาดอักษรพื้นฐาน */
+  --font-size-base: 1.25rem;
+  /* หัวข้อ */
+  --font-size-lg: 2rem;
+  --font-size-xl: 3rem;
+  --font-size-2xl: 3.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  * {
+    font-family: "Noto Sans Thai", sans-serif;
+  }
+}
+
+.section-container {
+  @apply max-w-screen-2xl container mx-auto xl:px-24 px-4 mt-8;
+}
+
+.title {
+  @apply text-4xl md:text-5xl md:leading-snug font-bold my-2 text-slate-900 dark:text-slate-100;
+}
+
+.btn-scc {
+  @apply text-base md:px-10 h-[48px] rounded-[8px] border-0 font-medium transition-colors cursor-pointer bg-emerald text-white hover:bg-emerald_hover dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500;
+}
+
+.btn-warn {
+  @apply text-base md:px-10 h-[48px] rounded-[8px] border-0 font-medium transition-colors cursor-pointer bg-yellow text-back hover:bg-yellow_hover dark:bg-amber-400 dark:text-navy-950 dark:hover:bg-amber-300;
+}
+
+.btn-danger {
+  @apply text-base md:px-10 h-[48px] rounded-[8px] border-0 font-medium transition-colors cursor-pointer bg-red text-white hover:bg-red_hover dark:bg-rose-600 dark:text-white dark:hover:bg-rose-500;
+}
+
+.btn-prev-next {
+  @apply text-base md:px-10 h-[48px] rounded-[8px] font-medium transition-colors cursor-pointer bg-neutral_content text-slate-900 border border-slate-200 hover:bg-neutral_content_hover dark:bg-navy-800 dark:text-slate-100 dark:border-navy-700 dark:hover:bg-navy-700;
+}
+
+.btn-login {
+  @apply text-base md:px-10 h-[48px] rounded-[8px] border-0 font-medium transition-colors cursor-pointer bg-darkbule text-white hover:bg-darkbule_hover dark:bg-indigo-500 dark:text-white dark:hover:bg-indigo-400;
+}
+
+.subtitle {
+  @apply text-red-500 dark:text-rose-400 uppercase tracking-wide font-semibold text-lg;
+}
+
+.active {
+  @apply text-emerald-600 dark:text-emerald-400 underline underline-offset-[5px];
+}
+
+.h1 {
+  @apply text-[3.5rem];
+}
+
+.h2 {
+  @apply text-[3rem];
+}
+
+.h3 {
+  @apply text-[2rem];
+}
+
+.h4 {
+  @apply text-[1.5rem];
+}
+
+.h5 {
+  @apply text-[1.25rem];
+}
+
+.h6 {
+  @apply text-[1rem];
+}
+
+.base-body {
+  @apply text-[14px];
+}
+
+.step-yellow {
+  @apply bg-[#FCBF49] dark:bg-amber-400;
+}

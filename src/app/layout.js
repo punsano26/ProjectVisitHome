@@ -11,7 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="th">
-      <body>
+      <body className="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased transition-colors duration-200">
         <AuthProvider>
           <Navbar />
           <div className="min-h-screen">{children}</div>
