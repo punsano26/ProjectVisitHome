@@ -3,12 +3,12 @@ import React, { useState } from "react";
 const HomeStatus = () => {
   return (
     <div>
-      <div className="card w-80 md:w-full bg-base-100 card-md shadow-sm md:px-20 md:py-10">
+      <div className="card w-80 md:w-full bg-white dark:bg-navy-850 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-200 card-md shadow-sm md:px-20 md:py-10">
         <div className="card-body flex flex-col">
-          <h2 className="card-title text-center">ข้อมูลสถานะครัวเรือน</h2>
+          <h2 className="card-title text-center text-slate-900 dark:text-slate-100">ข้อมูลสถานะครัวเรือน</h2>
           <p className="text-base">
             ครัวเรือนมีภาวะพึ่งพิง (ตอบได้มากกว่า 1 ข้อ){" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           <div>
             {" "}
@@ -42,7 +42,7 @@ const HomeStatus = () => {
 
           <p className="text-base">
             ประเภทที่อยู่อาศัย (ตอบได้มากกว่า 1 ข้อ){" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           <div>
             <fieldset className="fieldset mb-8 text-base">
@@ -69,7 +69,7 @@ const HomeStatus = () => {
           {/* สภาพที่อยู่อาศัย */}
 
           <p className="text-base">
-            สภาพที่อยู่อาศัย <span className="text-red-600">*</span>
+            สภาพที่อยู่อาศัย <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
           <div>
             <fieldset className="fieldset mb-8 text-base">
@@ -102,7 +102,7 @@ const HomeStatus = () => {
 
                   {/* Input: แสดงตลอดแต่ Disabled ถ้ายังไม่เลือก */}
                   <input
-                    className="input validator w-24 sm:w-32 md:w-52 lg:w-52"
+                    className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 w-24 sm:w-32 md:w-52 lg:w-52"
                     type="text"
                     placeholder="อื่นๆ"
                     disabled
@@ -115,7 +115,7 @@ const HomeStatus = () => {
           {/* ยานพาหนะของครอบครัว */}
           <p className="text-base">
             ยานพาหนะของครอบครัว ( ตอบได้มากกว่า 1 ข้อ ){" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
 
           <div className="space-y-2">
@@ -182,7 +182,7 @@ const HomeStatus = () => {
           {/* เป็นเกษตรกร มีที่ดินทำกิน */}
           <p className="text-base">
             เป็นเกษตรกร มีที่ดินทำกิน ( รวมเช่า ){" "}
-            <span className="text-red-600">*</span>
+            <span className="text-red-600 dark:text-rose-400">*</span>
           </p>
 
           <div>
@@ -208,11 +208,11 @@ const HomeStatus = () => {
                   {/* Input: แสดงตลอดแต่ Disabled ถ้ายังไม่เลือก */}
                   <div className="flex items-center gap-2">
                     <input
-                      className="input validator"
+                      className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                       type="number"
                       placeholder="0"
                     />
-                    <span className="text-gray-600">ไร่</span>
+                    <span className="text-slate-600 dark:text-slate-300">ไร่</span>
                   </div>
                 </label>
 
@@ -231,11 +231,11 @@ const HomeStatus = () => {
                   {/* Input: แสดงตลอดแต่ Disabled ถ้ายังไม่เลือก */}
                   <div className="flex items-center gap-2">
                     <input
-                      className="input validator"
+                      className="input validator bg-white dark:bg-navy-800 border-slate-300 dark:border-navy-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                       type="number"
                       placeholder="0"
                     />
-                    <span className="text-gray-600">ไร่</span>
+                    <span className="text-slate-600 dark:text-slate-300">ไร่</span>
                   </div>
                 </label>
               </div>

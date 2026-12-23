@@ -3,7 +3,7 @@ import { FaPlus } from "react-icons/fa6";
 const StudentPicAdd = ({ set, get, id, onClick }) => {
   return (
     <div
-      className="w-[13.2rem] h-[17.6rem] border rounded-lg flex justify-center items-center bg-white border-gray-400 hover:bg-gray-50 hover:cursor-pointer p-1"
+      className="w-[13.2rem] h-[17.6rem] border rounded-lg flex justify-center items-center bg-white border-slate-300 hover:bg-slate-50 dark:bg-navy-800 dark:border-navy-600 dark:hover:bg-navy-700 hover:cursor-pointer p-1 transition-colors"
       onClick={onClick}
     >
       {get ? (
@@ -12,7 +12,7 @@ const StudentPicAdd = ({ set, get, id, onClick }) => {
           className="w-full h-full object-cover"
         />
       ) : (
-        <FaPlus className="size-24 text-gray-600" />
+        <FaPlus className="size-24 text-slate-500 dark:text-slate-300" />
       )}
       <input
         type="file"
